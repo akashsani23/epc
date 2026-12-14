@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Warm paper ground, deep petrol accent, one amber "sun" note for the
+   brand mark. Status colours are kept apart from the accent so that
+   "our scope / action" never reads as "on track".
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink: #1b1f23;
+  --color-ink-2: #4b525b;
+  --color-ink-3: #7b828c;
+  --color-line: #e4e1da;
+  --color-line-2: #d4d0c6;
+  --color-ground: #f5f3ee;
+  --color-panel: #fbfaf7;
+
+  --color-brand: #0d5c63;
+  --color-brand-600: #0b4f55;
+  --color-brand-700: #093f44;
+  --color-brand-soft: #e2efee;
+  --color-brand-tint: #f0f7f6;
+
+  --color-sun: #e3a03a;
+  --color-night: #111a1c;
+  --color-night-2: #1a2629;
+  --color-night-3: #2a3a3e;
+
+  --color-good: #2c7a4b;
+  --color-good-soft: #e3f1e8;
+  --color-warn: #9c5c00;
+  --color-warn-soft: #fbefd9;
+  --color-bad: #b3261e;
+  --color-bad-soft: #fbe5e2;
+  --color-ext: #6a45bf;
+  --color-ext-soft: #eee8fa;
+
+  /* Chart series, validated for contrast and colour-blind separation on white.
+     Actual and planned are a categorical pair; viz-1..3 an ordinal teal ramp. */
+  --color-viz-actual: #008f96;
+  --color-viz-plan: #b8770c;
+  --color-viz-1: #6fb0b5;
+  --color-viz-2: #2a8a91;
+  --color-viz-3: #0b5a60;
+  --color-grid: #ece9e2;
+  --color-axis: #cfcac0;
+
+  --shadow-card: 0 1px 0 rgb(27 31 35 / 0.04), 0 1px 2px rgb(27 31 35 / 0.06);
+  --shadow-pop: 0 12px 32px -8px rgb(17 26 28 / 0.25), 0 2px 6px rgb(17 26 28 / 0.08);
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-ground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+  body {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  ::selection {
+    background: var(--color-brand-soft);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Numeric cells line up on the decimal point */
+  .num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: -0.01em;
+  }
+  /* Inline grid cell input: invisible until hovered or focused */
+  .cell-input {
+    width: 100%;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    transition: border-color 120ms, background 120ms;
+  }
+  .cell-input:hover {
+    border-color: var(--color-line-2);
+    background: #fff;
+  }
+  .cell-input:focus {
+    outline: none;
+    border-color: var(--color-brand);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--color-brand-soft);
+  }
+  .cell-input[aria-invalid="true"] {
+    border-color: var(--color-bad);
+    background: var(--color-bad-soft);
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-2) transparent;
+  }
+}
